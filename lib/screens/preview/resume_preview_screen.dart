@@ -77,24 +77,76 @@ class _ResumePreviewScreenState extends State<ResumePreviewScreen> {
     return Scaffold(
       backgroundColor:
           isDark ? AppColors.backgroundDark : const Color(0xFFE8E6F0),
-      appBar: AppBar(
-        title: Text('Resume Preview',
-            style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600)),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.print_rounded),
-            onPressed: _printResume,
-            tooltip: 'Print',
-          ),
-          IconButton(
-            icon: const Icon(Icons.share_rounded),
-            onPressed: _shareResume,
-            tooltip: 'Share',
-          ),
-        ],
-      ),
       body: Column(
         children: [
+          // ── Gradient header ────────────────────────────────────────────────
+          Container(
+            padding: EdgeInsets.fromLTRB(
+                16, MediaQuery.of(context).padding.top + 12, 16, 16),
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                colors: [AppColors.primaryStart, AppColors.primaryEnd],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+            ),
+            child: Row(
+              children: [
+                // Back button
+                GestureDetector(
+                  onTap: () => Navigator.pop(context),
+                  child: Container(
+                    width: 38,
+                    height: 38,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.18),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Icon(Icons.arrow_back_ios_new_rounded,
+                        color: Colors.white, size: 16),
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Resume Preview',
+                        style: GoogleFonts.poppins(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        resume.personalInfo.name.isEmpty
+                            ? 'Your Resume'
+                            : resume.personalInfo.name,
+                        style: GoogleFonts.inter(
+                          color: Colors.white70,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                // Print
+                _HeaderAction(
+                  icon: Icons.print_rounded,
+                  onTap: _printResume,
+                  tooltip: 'Print',
+                ),
+                const SizedBox(width: 8),
+                // Share
+                _HeaderAction(
+                  icon: Icons.share_rounded,
+                  onTap: _shareResume,
+                  tooltip: 'Share',
+                ),
+              ],
+            ),
+          ),
           // A4 Preview
           Expanded(
             child: SingleChildScrollView(
@@ -187,6 +239,34 @@ class _ResumePreviewScreenState extends State<ResumePreviewScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _HeaderAction extends StatelessWidget {
+  final IconData icon;
+  final VoidCallback onTap;
+  final String tooltip;
+
+  const _HeaderAction(
+      {required this.icon, required this.onTap, required this.tooltip});
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          width: 38,
+          height: 38,
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.18),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Icon(icon, color: Colors.white, size: 20),
+        ),
       ),
     );
   }

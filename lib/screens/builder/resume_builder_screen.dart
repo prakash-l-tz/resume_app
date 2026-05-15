@@ -705,7 +705,6 @@ class _ResumeBuilderScreenState extends State<ResumeBuilderScreen> {
                     _isCurrentJob[i] = v ?? false;
                     if (v == true) m['endDate']!.text = 'Present';
                   }),
-                  activeColor: AppColors.primary,
                   controlAffinity: ListTileControlAffinity.leading,
                 ),
                 SectionTextField(

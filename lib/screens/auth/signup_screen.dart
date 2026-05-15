@@ -173,7 +173,6 @@ class _SignupScreenState extends State<SignupScreen> {
                                       value: _agreed,
                                       onChanged: (v) =>
                                           setState(() => _agreed = v ?? false),
-                                      activeColor: AppColors.primaryEnd,
                                       side: const BorderSide(
                                           color: Colors.white54),
                                     ),

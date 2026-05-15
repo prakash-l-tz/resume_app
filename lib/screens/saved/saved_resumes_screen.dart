@@ -69,10 +69,14 @@ class _SavedResumesScreenState extends State<SavedResumesScreen>
         children: [
           if (widget.isEmbedded) ...[
             Container(
-              padding: const EdgeInsets.fromLTRB(16, 50, 16, 16),
+              width: double.infinity,
+              padding: EdgeInsets.fromLTRB(
+                  16, MediaQuery.of(context).padding.top + 16, 16, 20),
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
                   colors: [AppColors.primaryStart, AppColors.primaryEnd],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
                 ),
               ),
               child: Column(

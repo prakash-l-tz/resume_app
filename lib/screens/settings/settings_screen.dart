@@ -35,11 +35,15 @@ class SettingsScreen extends StatelessWidget {
           // Header for embedded mode
           if (isEmbedded)
             SliverToBoxAdapter(
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(24, 50, 24, 24),
+              child: Builder(
+                builder: (ctx) => Container(
+                padding: EdgeInsets.fromLTRB(
+                    24, MediaQuery.of(ctx).padding.top + 16, 24, 24),
                 decoration: const BoxDecoration(
                   gradient: LinearGradient(
                     colors: [AppColors.primaryStart, AppColors.primaryEnd],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
                   ),
                 ),
                 child: Row(
@@ -64,6 +68,7 @@ class SettingsScreen extends StatelessWidget {
                   ],
                 ),
               ),
+            ),
             ),
 
           // User Profile Card
@@ -93,7 +98,6 @@ class SettingsScreen extends StatelessWidget {
                       trailing: Switch(
                         value: themeProvider.isDark,
                         onChanged: (_) => themeProvider.toggleDarkMode(),
-                        activeColor: AppColors.primaryEnd,
                       ),
                     ),
                     _Divider(),

@@ -53,7 +53,7 @@ class PdfService {
               crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: [
                 if (resume.objective.isNotEmpty) _buildObjective(resume.objective),
-                if (resume.education.isNotEmpty) _buildEducation(resume.education),
+                _buildEducationSection(resume),
                 if (resume.experience.isNotEmpty) _buildExperience(resume.experience),
                 if (resume.skills.isNotEmpty) _buildSkills(resume.skills),
                 if (resume.projects.isNotEmpty) _buildProjects(resume.projects),
@@ -65,6 +65,7 @@ class PdfService {
                   _buildTagsSection('Languages', resume.languages),
                 if (resume.hobbies.isNotEmpty)
                   _buildTagsSection('Hobbies & Interests', resume.hobbies),
+                _buildSignature(resume),
               ],
             ),
           ),
@@ -72,6 +73,74 @@ class PdfService {
       ),
     );
     return doc;
+  }
+
+  pw.Widget _buildEducationSection(ResumeModel resume) {
+    return pw.Column(
+      crossAxisAlignment: pw.CrossAxisAlignment.start,
+      children: [
+        _sectionTitle('Education'),
+        if (resume.school10th != null) _buildEducationCard(resume.school10th!),
+        if (resume.school12th != null) _buildEducationCard(resume.school12th!),
+        ...resume.education.map((e) => _buildEducationCard(e)),
+      ],
+    );
+  }
+
+  pw.Widget _buildEducationCard(EducationEntry e) {
+    return pw.Container(
+      margin: const pw.EdgeInsets.only(bottom: 10),
+      padding: const pw.EdgeInsets.all(10),
+      decoration: pw.BoxDecoration(
+        border: pw.Border(
+          left: const pw.BorderSide(color: _primary, width: 3),
+        ),
+        color: _light,
+      ),
+      child: pw.Column(
+        crossAxisAlignment: pw.CrossAxisAlignment.start,
+        children: [
+          pw.Row(
+            mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+            children: [
+              pw.Text(e.degree,
+                  style: pw.TextStyle(
+                      fontSize: 11, fontWeight: pw.FontWeight.bold, color: _dark)),
+              pw.Text(e.endYear,
+                  style: const pw.TextStyle(fontSize: 9, color: _gray)),
+            ],
+          ),
+          pw.Text(e.institution,
+              style: const pw.TextStyle(fontSize: 10, color: _gray)),
+          if (e.field.isNotEmpty)
+            pw.Text(e.field,
+                style: const pw.TextStyle(fontSize: 9, color: _gray)),
+          if (e.grade?.isNotEmpty == true)
+            pw.Text('Percentage/CGPA: ${e.grade}',
+                style: pw.TextStyle(
+                    fontSize: 9,
+                    color: _primary,
+                    fontWeight: pw.FontWeight.bold)),
+        ],
+      ),
+    );
+  }
+
+  pw.Widget _buildSignature(ResumeModel resume) {
+    return pw.Container(
+      margin: const pw.EdgeInsets.only(top: 40, bottom: 20),
+      child: pw.Column(
+        crossAxisAlignment: pw.CrossAxisAlignment.end,
+        children: [
+          pw.Divider(color: _dark, thickness: 1, indent: 300),
+          pw.SizedBox(height: 5),
+          pw.Text('Signature / Name',
+              style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold, color: _dark)),
+          pw.Text(resume.personalInfo.name,
+              style: const pw.TextStyle(fontSize: 9, color: _gray)),
+        ],
+      ),
+    );
   }
 
   pw.Widget _buildHeader(PersonalInfo info, pw.MemoryImage? image) {
@@ -226,7 +295,7 @@ class PdfService {
                     pw.Text(e.field,
                         style: const pw.TextStyle(fontSize: 9, color: _gray)),
                   if (e.grade?.isNotEmpty == true)
-                    pw.Text('Grade: ${e.grade}',
+                    pw.Text('Percentage/CGPA: ${e.grade}',
                         style: pw.TextStyle(
                             fontSize: 9,
                             color: _primary,

@@ -154,6 +154,8 @@ class ResumeModel {
   String templateTitle;
   PersonalInfo personalInfo;
   String objective;
+  EducationEntry? school10th;
+  EducationEntry? school12th;
   List<EducationEntry> education;
   List<ExperienceEntry> experience;
   List<String> skills;
@@ -172,6 +174,8 @@ class ResumeModel {
     required this.templateTitle,
     PersonalInfo? personalInfo,
     this.objective = '',
+    this.school10th,
+    this.school12th,
     List<EducationEntry>? education,
     List<ExperienceEntry>? experience,
     List<String>? skills,
@@ -204,6 +208,12 @@ class ResumeModel {
       personalInfo: PersonalInfo.fromMap(
           m['personalInfo'] as Map<String, dynamic>? ?? {}),
       objective: m['objective'] ?? '',
+      school10th: m['school10th'] != null
+          ? EducationEntry.fromMap(m['school10th'] as Map<String, dynamic>)
+          : null,
+      school12th: m['school12th'] != null
+          ? EducationEntry.fromMap(m['school12th'] as Map<String, dynamic>)
+          : null,
       education: (m['education'] as List? ?? [])
           .map((e) => EducationEntry.fromMap(e as Map<String, dynamic>))
           .toList(),
@@ -232,6 +242,8 @@ class ResumeModel {
         'templateTitle': templateTitle,
         'personalInfo': personalInfo.toMap(),
         'objective': objective,
+        'school10th': school10th?.toMap(),
+        'school12th': school12th?.toMap(),
         'education': education.map((e) => e.toMap()).toList(),
         'experience': experience.map((e) => e.toMap()).toList(),
         'skills': skills,

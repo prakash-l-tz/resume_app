@@ -57,6 +57,18 @@ class ResumeProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  void updateSchool10th(EducationEntry? entry) {
+    if (_currentResume == null) return;
+    _currentResume!.school10th = entry;
+    notifyListeners();
+  }
+
+  void updateSchool12th(EducationEntry? entry) {
+    if (_currentResume == null) return;
+    _currentResume!.school12th = entry;
+    notifyListeners();
+  }
+
   void updateEducation(List<EducationEntry> list) {
     if (_currentResume == null) return;
     _currentResume!.education = list;

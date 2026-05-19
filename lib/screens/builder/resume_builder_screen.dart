@@ -40,6 +40,15 @@ class _ResumeBuilderScreenState extends State<ResumeBuilderScreen> {
   // Objective
   final _objectiveCtrl = TextEditingController();
 
+  // School Education
+  final _s10SchoolCtrl = TextEditingController();
+  final _s10GradeCtrl = TextEditingController();
+  final _s10YearCtrl = TextEditingController();
+
+  final _s12SchoolCtrl = TextEditingController();
+  final _s12GradeCtrl = TextEditingController();
+  final _s12YearCtrl = TextEditingController();
+
   // Education list
   List<Map<String, TextEditingController>> _eduControllers = [];
 
@@ -92,6 +101,12 @@ class _ResumeBuilderScreenState extends State<ResumeBuilderScreen> {
     _achieveCtrl.dispose();
     _langCtrl.dispose();
     _hobbyCtrl.dispose();
+    _s10SchoolCtrl.dispose();
+    _s10GradeCtrl.dispose();
+    _s10YearCtrl.dispose();
+    _s12SchoolCtrl.dispose();
+    _s12GradeCtrl.dispose();
+    _s12YearCtrl.dispose();
     _disposeControllerList(_eduControllers);
     _disposeControllerList(_expControllers);
     _disposeControllerList(_projControllers);
@@ -226,6 +241,24 @@ class _ResumeBuilderScreenState extends State<ResumeBuilderScreen> {
 
     provider.updatePersonalInfo(info);
     provider.updateObjective(_objectiveCtrl.text);
+
+    provider.updateSchool10th(_s10SchoolCtrl.text.isNotEmpty
+        ? EducationEntry(
+            institution: _s10SchoolCtrl.text,
+            grade: _s10GradeCtrl.text,
+            endYear: _s10YearCtrl.text,
+            degree: '10th Standard',
+          )
+        : null);
+
+    provider.updateSchool12th(_s12SchoolCtrl.text.isNotEmpty
+        ? EducationEntry(
+            institution: _s12SchoolCtrl.text,
+            grade: _s12GradeCtrl.text,
+            endYear: _s12YearCtrl.text,
+            degree: '12th Standard',
+          )
+        : null);
 
     provider.updateEducation(_eduControllers
         .map((m) => EducationEntry(
@@ -585,6 +618,58 @@ class _ResumeBuilderScreenState extends State<ResumeBuilderScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: Column(
         children: [
+          FormSectionCard(
+            title: '10th Standard',
+            icon: Icons.school_outlined,
+            children: [
+              SectionTextField(
+                  label: 'School Name',
+                  hint: 'e.g. St. Mary\'s School',
+                  controller: _s10SchoolCtrl),
+              Row(children: [
+                Expanded(
+                  child: SectionTextField(
+                      label: 'Percentage/CGPA',
+                      hint: 'e.g. 92% or 9.5',
+                      controller: _s10GradeCtrl),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: SectionTextField(
+                      label: 'Year of Completion',
+                      hint: 'e.g. 2018',
+                      controller: _s10YearCtrl,
+                      keyboardType: TextInputType.number),
+                ),
+              ]),
+            ],
+          ),
+          FormSectionCard(
+            title: '12th Standard',
+            icon: Icons.school_outlined,
+            children: [
+              SectionTextField(
+                  label: 'School Name',
+                  hint: 'e.g. St. Xavier\'s School',
+                  controller: _s12SchoolCtrl),
+              Row(children: [
+                Expanded(
+                  child: SectionTextField(
+                      label: 'Percentage/CGPA',
+                      hint: 'e.g. 88% or 8.8',
+                      controller: _s12GradeCtrl),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: SectionTextField(
+                      label: 'Year of Completion',
+                      hint: 'e.g. 2020',
+                      controller: _s12YearCtrl,
+                      keyboardType: TextInputType.number),
+                ),
+              ]),
+            ],
+          ),
           ..._eduControllers.asMap().entries.map((entry) {
             final i = entry.key;
             final m = entry.value;

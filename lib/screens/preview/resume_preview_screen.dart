@@ -358,10 +358,7 @@ class _A4ResumeView extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
               ],
-              if (resume.education.isNotEmpty) ...[
-                _SectionTitle('Education'),
-                ...resume.education.map((e) => _EduCard(e)),
-              ],
+              _buildEducationSection(resume),
               if (resume.experience.isNotEmpty) ...[
                 _SectionTitle('Experience'),
                 ...resume.experience.map((e) => _ExpCard(e)),
@@ -445,10 +442,40 @@ class _A4ResumeView extends StatelessWidget {
                       .toList(),
                 ),
               ],
+              _buildSignature(resume),
             ],
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildEducationSection(ResumeModel resume) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _SectionTitle('Education'),
+        if (resume.school10th != null) _EduCard(resume.school10th!),
+        if (resume.school12th != null) _EduCard(resume.school12th!),
+        ...resume.education.map((e) => _EduCard(e)),
+      ],
+    );
+  }
+
+  Widget _buildSignature(ResumeModel resume) {
+    return Container(
+      margin: const EdgeInsets.only(top: 40, bottom: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Divider(color: AppColors.textPrimary, thickness: 1, indent: 200),
+          const SizedBox(height: 5),
+          Text('Signature / Name',
+              style: GoogleFonts.poppins(fontSize: 10, fontWeight: FontWeight.bold)),
+          Text(resume.personalInfo.name,
+              style: GoogleFonts.inter(fontSize: 9, color: AppColors.textSecondary)),
+        ],
+      ),
     );
   }
 }
@@ -549,7 +576,7 @@ class _EduCard extends StatelessWidget {
               style: GoogleFonts.inter(
                   fontSize: 9, color: AppColors.textMuted)),
         if (e.grade?.isNotEmpty == true)
-          Text('Grade: ${e.grade}',
+          Text('Percentage/CGPA: ${e.grade}',
               style: GoogleFonts.inter(
                   fontSize: 9, color: AppColors.primary,
                   fontWeight: FontWeight.w600)),
